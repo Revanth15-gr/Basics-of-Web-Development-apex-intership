@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Explore Beautiful Destinations</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #e0f7fa;
+      color: #004d40;
+      margin: 0;
+      padding: 0 20px;
+      transition: background 1s ease;
+    }
+    header {
+      background-color: #00796b;
+      color: white;
+      padding: 20px;
+      text-align: center;
+      font-size: 2rem;
+      letter-spacing: 2px;
+    }
+    main {
+      max-width: 900px;
+      margin: 20px auto;
+      background-color: #ffffffdd;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+    h2 {
+      color: #00796b;
+      margin-top: 0;
+    }
+    p {
+      line-height: 1.6;
+    }
+    img {
+      max-width: 100%;
+      border-radius: 10px;
+      margin: 15px 0;
+      box-shadow: 0 3px 6px rgba(0,0,0,0.15);
+    }
+    a {
+      color: #004d40;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+    button {
+      background-color: #00796b;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      font-size: 1rem;
+      border-radius: 6px;
+      cursor: pointer;
+      margin: 10px 5px 20px 0;
+      transition: background-color 0.3s ease;
+    }
+    button:hover {
+      background-color: #004d40;
+    }
+    #travelTips {
+      background: #b2dfdb;
+      padding: 15px;
+      border-radius: 8px;
+      margin-top: 10px;
+      display: none;
+      color: #004d40;
+    }
+    #clock {
+      font-weight: bold;
+      font-size: 1.2rem;
+      margin-bottom: 15px;
+      color: #00796b;
+      text-align: right;
+    }
+    #carousel {
+      position: relative;
+      max-width: 100%;
+      margin: 20px 0;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 3px 6px rgba(0,0,0,0.15);
+    }
+    #carousel img {
+      width: 100%;
+      display: none;
+      border-radius: 10px;
+    }
+    #carousel img.active {
+      display: block;
+    }
+    #carousel-controls {
+      text-align: center;
+      margin-top: 10px;
+    }
+    #carousel-controls button {
+      background-color: #004d40;
+      padding: 6px 12px;
+      font-size: 0.9rem;
+      border-radius: 4px;
+      margin: 0 5px;
+    }
+    #carousel-controls button:hover {
+      background-color: #00796b;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    Explore Beautiful Destinations
+  </header>
+  <main>
+    <div id="clock"></div>
+    <h2>Welcome to Paradise Island</h2>
+    <p>Discover the pristine beaches, vibrant culture, and breathtaking landscapes. Paradise Island is your perfect getaway for relaxation and adventure.</p>
+    <div id="carousel">
+      <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=900&q=80" alt="Beach view" class="active" />
+      <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=80" alt="Sunset view" />
+      <img src="https://images.unsplash.com/photo-1470770903676-69b98201ea1c?auto=format&fit=crop&w=900&q=80" alt="Tropical forest" />
+    </div>
+    <div id="carousel-controls">
+      <button onclick="prevImage()">Previous</button>
+      <button onclick="nextImage()">Next</button>
+    </div>
+    <p>Want to learn more about our amazing tours? Visit our <a href="https://www.example-tourism.com" target="_blank" rel="noopener">official tourism site</a> to plan your trip.</p>
+    <button onclick="showAlert()">Click for a Special Message</button>
+    <button onclick="changeBackground()">Change Background</button>
+    <button onclick="toggleTips()">Show/Hide Travel Tips</button>
+    <div id="travelTips">
+      <h3>Travel Tips</h3>
+      <ul>
+        <li>Pack light and bring sunscreen.</li>
+        <li>Try local cuisine and connect with locals.</li>
+        <li>Respect the environment and wildlife.</li>
+      </ul>
+    </div>
+  </main>
+  <script>
+    function showAlert() {
+      alert("Welcome to Paradise Island! Your adventure awaits!");
+    }
+    function changeBackground() {
+      const current = document.body.style.background;
+      if(current === 'linear-gradient(to right, #ff9966, #ff5e62)') {
+        document.body.style.background = '#e0f7fa';
+      } else {
+        document.body.style.background = 'linear-gradient(to right, #ff9966, #ff5e62)';
+      }
+    }
+    function toggleTips() {
+      const tips = document.getElementById('travelTips');
+      tips.style.display = tips.style.display === 'block' ? 'none' : 'block';
+    }
+    function updateClock() {
+      const clock = document.getElementById('clock');
+      const now = new Date();
+      const options = { timeZone: 'Pacific/Fiji', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true };
+      clock.textContent = 'Local Time: ' + now.toLocaleTimeString('en-US', options);
+    }
+    let currentIndex = 0;
+    const images = document.querySelectorAll('#carousel img');
+
+    function showImage(index) {
+      images.forEach((img, i) => {
+        img.classList.toggle('active', i === index);
+      });
+    }
+    function nextImage() {
+      currentIndex = (currentIndex + 1) % images.length;
+      showImage(currentIndex);
+    }
+    function prevImage() {
+      currentIndex = (currentIndex - 1 + images.length) % images.length;
+      showImage(currentIndex);
+    }
+    setInterval(updateClock, 1000);
+    updateClock();
+  </script>
+</body>
+</html>
